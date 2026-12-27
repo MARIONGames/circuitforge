@@ -1,0 +1,51 @@
+{
+  "name": "NAME",
+  "note": "A 555 timer blinks an LED about once a second. Runs from 5 V on J1.",
+  "board": {"width_mm": 36, "height_mm": 26},
+  "parts": [
+    {"ref": "J1", "value": "5V in", "footprint": "HEADER-1x02", "x": 4, "y": 13, "pins": {"1": "VCC", "2": "GND"}},
+    {"ref": "U1", "value": "NE555D", "footprint": "SOIC-8", "x": 18, "y": 13,
+     "pins": {"1": "GND:power_in", "2": "TRIG:input", "3": "OUT:output", "4": "RESET:input", "5": "CV:passive",
+              "6": "THRES:input", "7": "DISCH:open_collector", "8": "VCC:power_in"},
+     "spice": "X{ref} {1} {2} {3} {4} {5} {6} {7} {8} timer555"},
+    {"ref": "R1", "value": "10k", "footprint": "R_0805", "x": 25.5, "y": 10.5, "rot": 90},
+    {"ref": "R2", "value": "68k", "footprint": "R_0805", "x": 25.5, "y": 16, "rot": 90},
+    {"ref": "C1", "value": "10uF", "footprint": "C_0805", "x": 11, "y": 18, "rot": 90},
+    {"ref": "C2", "value": "10nF", "footprint": "C_0805", "x": 18, "y": 20.5},
+    {"ref": "C3", "value": "100nF", "footprint": "C_0805", "x": 18, "y": 6},
+    {"ref": "R3", "value": "330", "footprint": "R_0805", "x": 10.5, "y": 8, "rot": 90},
+    {"ref": "D1", "value": "LED red", "footprint": "LED_0805", "x": 31.5, "y": 13, "rot": 90}
+  ],
+  "nets": {
+    "VCC": ["J1.1", "U1.8", "U1.4", "R1.1", "C3.1"],
+    "GND": ["J1.2", "U1.1", "C1.2", "C2.2", "C3.2", "D1.1"],
+    "TIMING": ["U1.2", "U1.6", "R2.2", "C1.1"],
+    "DISCH": ["U1.7", "R1.2", "R2.1"],
+    "CV": ["U1.5", "C2.1"],
+    "OUT": ["U1.3", "R3.1"],
+    "LED_A": ["R3.2", "D1.2"]
+  },
+  "no_connect": [],
+  "power_nets": ["VCC", "GND"],
+  "sim": {
+    "lines": [
+      "V1 VCC 0 5",
+      "* Behavioural 555: a divider, two comparators and a latch held on capacitor cq",
+      ".subckt timer555 gnd trig out reset cv thres disch vcc",
+      "ra vcc cv 5k",
+      "rb cv lo 5k",
+      "rc lo gnd 5k",
+      "bq q gnd i = (v(trig,gnd) < v(lo,gnd)) ? (v(q,gnd)-1)*1m : ((v(thres,gnd) > v(cv,gnd)) ? v(q,gnd)*1m : 0)",
+      "cq q gnd 1n ic=1",
+      "bo drive gnd v = (v(q,gnd) > 0.5) ? v(vcc,gnd)-1.2 : 0.1",
+      "ro drive out 10",
+      "bd disch gnd i = (v(q,gnd) > 0.5) ? 0 : v(disch,gnd)/15",
+      ".ends",
+      ".tran 2m 4 uic",
+      ".meas tran period trig v(OUT) val=2 rise=1 targ v(OUT) val=2 rise=2",
+      ".meas tran out_high max v(OUT) from=1 to=3"
+    ],
+    "plot": ["v(out)", "v(timing)"],
+    "expect": {"period": "0.9..1.2"}
+  }
+}

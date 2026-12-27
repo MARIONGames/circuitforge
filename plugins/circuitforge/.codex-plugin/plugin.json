@@ -1,0 +1,24 @@
+{
+  "name": "circuitforge",
+  "version": "0.2.0",
+  "description": "Design, simulate, test and lay out circuit boards, digital logic and transistor-level chips, using whichever hardware tools are available.",
+  "author": { "name": "Marios Kouretis" },
+  "homepage": "https://github.com/MARIONGames/circuitforge",
+  "repository": "https://github.com/MARIONGames/circuitforge",
+  "license": "LicenseRef-CircuitForge-Use-Only",
+  "keywords": ["pcb", "electronics", "verilog", "vhdl", "spice", "cmos", "chip-layout", "gerber", "kicad", "fpga"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CircuitForge",
+    "shortDescription": "Design and check boards, logic and chips",
+    "longDescription": "Design circuit boards, digital logic and transistor-level chips. Simulate them, prove the gates match the source, check the layout, and write the files a factory needs.",
+    "developerName": "CircuitForge",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Design a board that blinks an LED once a second.",
+      "Build a 4-bit adder in Verilog and take it down to transistors.",
+      "Which hardware tools do I have, and what is missing?"
+    ]
+  }
+}

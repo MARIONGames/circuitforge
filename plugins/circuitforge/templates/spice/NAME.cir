@@ -1,0 +1,20 @@
+NAME: CMOS inverter driving 10 fF
+* Lines starting with *@expect are checked after the run. *@plot draws traces.
+.model nch nmos level=1 vto=0.45 kp=300u lambda=0.08 tox=4.1n cgso=0.3n cgdo=0.3n
+.model pch pmos level=1 vto=-0.45 kp=80u lambda=0.1 tox=4.1n cgso=0.3n cgdo=0.3n
+vdd vdd 0 1.8
+vin in 0 pulse(0 1.8 1n 50p 50p 4n 8n)
+mn out in 0 0 nch w=0.6u l=0.18u
+mp out in vdd vdd pch w=1.2u l=0.18u
+cl out 0 10f
+.tran 5p 10n
+.meas tran tphl trig v(in) val=0.9 rise=1 targ v(out) val=0.9 fall=1
+.meas tran tplh trig v(in) val=0.9 fall=1 targ v(out) val=0.9 rise=1
+.meas tran vhigh find v(out) at=0.9n
+.meas tran vlow find v(out) at=4n
+*@expect tphl < 100p
+*@expect tplh < 100p
+*@expect vhigh > 1.75
+*@expect vlow < 0.05
+*@plot v(in) v(out)
+.end

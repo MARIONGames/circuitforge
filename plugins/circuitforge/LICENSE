@@ -1,0 +1,40 @@
+CircuitForge Use-Only License, version 1.0
+
+Copyright (c) 2026 Marios Kouretis. All rights reserved.
+
+1. What you may do
+   Any person or organisation may use CircuitForge free of charge, for any
+   purpose, including commercial work. You may download, install and run it,
+   change its settings, and make the copies this requires, such as backups and
+   the copy your coding agent keeps.
+
+2. What you make is yours
+   This license claims no rights in anything you create with CircuitForge. The
+   files it writes into your projects, including copies of its starter
+   templates, may be used, changed, shared and sold without restriction.
+
+3. What you may not do without written permission from the copyright holder
+   a. Change CircuitForge, or make new works based on it.
+   b. Publish, share, sell, rent or sublicense copies of it, whole or in part.
+      To pass it on, give people a link to the official source instead.
+   c. Offer it to others as a hosted or paid service.
+   d. Remove or alter this license or any copyright notice.
+
+4. What this license does not cover
+   a. Files that name another license at the top follow that license. The text
+      of the GNU General Public License is in the LICENSES folder.
+   b. Programs that CircuitForge downloads or starts, such as FreeRouting,
+      KLayout and KiCad, belong to their authors and keep their own licenses.
+   c. Nothing here limits rights that the law gives you and that cannot be
+      waived, or the rights that a hosting site's terms give its users, such as
+      viewing and forking on GitHub.
+
+5. When it ends
+   These permissions end if you break section 3. You must then stop using
+   CircuitForge and delete your copies. What you made with it stays yours.
+
+6. No warranty
+   CircuitForge is provided as is, without any warranty. Designs that pass its
+   checks can still fail, overheat or cause damage, so have them reviewed and
+   test them before relying on them. As far as the law allows, the copyright
+   holder is not liable for any loss or damage arising from its use.

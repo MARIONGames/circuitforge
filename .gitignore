@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/build/
+# Example project: holds large files and part models that belong to the EasyEDA library
+/drone/

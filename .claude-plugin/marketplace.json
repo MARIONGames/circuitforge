@@ -1,0 +1,12 @@
+{
+  "name": "circuitforge",
+  "owner": { "name": "Marios Kouretis" },
+  "metadata": { "description": "Hardware design tools for coding agents" },
+  "plugins": [
+    {
+      "name": "circuitforge",
+      "source": "./plugins/circuitforge",
+      "description": "Design, simulate, test and lay out circuit boards, digital logic and transistor-level chips."
+    }
+  ]
+}
