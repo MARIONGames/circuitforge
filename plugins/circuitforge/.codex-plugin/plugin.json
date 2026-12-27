@@ -1,6 +1,6 @@
 {
   "name": "circuitforge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Design, simulate, test and lay out circuit boards, digital logic and transistor-level chips, using whichever hardware tools are available.",
   "author": { "name": "Marios Kouretis" },
   "homepage": "https://github.com/MARIONGames/circuitforge",

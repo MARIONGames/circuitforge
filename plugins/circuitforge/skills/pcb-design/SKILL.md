@@ -5,7 +5,7 @@ description: Use when creating, placing, routing, checking, simulating or export
 
 # Board design
 
-One neutral JSON file describes the board. Every tool, KiCad included, is fed from it, so change the JSON and never the generated files. `cforge` means the command in the `hardware-design` skill: `python "${CLAUDE_PLUGIN_ROOT}/scripts/cforge.py"`. If `python` is not found, use `python3` or `py -3`.
+One neutral JSON file describes the board. Every tool, KiCad included, is fed from it, so change the JSON and never the generated files. `cforge` means the command in the `hardware-design` skill: `python "${CLAUDE_PLUGIN_ROOT}/scripts/cforge.py"`. In Codex, the program is `../../scripts/cforge.py`, relative to the folder this file is in. If `python` is not found, use `python3` or `py -3`.
 
 ## Steps
 

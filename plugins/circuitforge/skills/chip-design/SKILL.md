@@ -5,7 +5,7 @@ description: Use when working with transistors, CMOS gates, standard cells, anal
 
 # Transistors and chips
 
-`cforge` means `python "${CLAUDE_PLUGIN_ROOT}/scripts/cforge.py"` (see the `hardware-design` skill). If `python` is not found, use `python3` or `py -3`.
+`cforge` means `python "${CLAUDE_PLUGIN_ROOT}/scripts/cforge.py"` (see the `hardware-design` skill). In Codex, the program is `../../scripts/cforge.py`, relative to the folder this file is in. If `python` is not found, use `python3` or `py -3`.
 
 | Need | Command |
 |---|---|

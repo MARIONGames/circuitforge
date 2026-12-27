@@ -19,13 +19,16 @@ claude plugin marketplace add MARIONGames/circuitforge
 claude plugin install circuitforge@circuitforge
 ```
 
-**Codex** (not tested yet)
+**Codex**
 
 ```
 codex plugin marketplace add MARIONGames/circuitforge
+codex plugin add circuitforge@circuitforge
 ```
 
-Then restart the app, open its plugin list, choose "CircuitForge" and install.
+Then start a new Codex session. If you have only the app or the VS Code extension, `npm install -g @openai/codex` adds the `codex` command, which uses the same `~/.codex` settings folder. Codex may ask you to approve commands, because the plugin keeps its tools in `~/.circuitforge`, outside your project.
+
+Installing was tested with Codex 0.180. Designing in a full Codex session was not.
 
 Next, ask the agent "which hardware tools do I have?". It can install most missing ones into a private folder, `~/.circuitforge`. That downloads up to about 250 MB and takes about 600 MB of disk space. Icarus Verilog, Java and KiCad are normal system programs, so the agent gives you the install command instead.
 

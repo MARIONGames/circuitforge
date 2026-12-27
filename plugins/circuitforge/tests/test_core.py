@@ -2,6 +2,7 @@ import json
 import os
 import re
 import unittest
+from unittest import mock
 
 from helpers import ROOT, Workspace
 from cforge_lib import config, logic, sexpr, spice
@@ -95,6 +96,14 @@ class Files(Workspace):
         self.assertEqual(code, 2)
         self.assertIn("already exists", text)
 
+    def test_a_folder_blocked_by_a_sandbox_is_explained(self):
+        blocked = PermissionError(13, "Access is denied", "/home/me/.circuitforge/tools")
+        with mock.patch("cforge_lib.setup_tools.os.makedirs", side_effect=blocked):
+            code, text = self.cforge("setup", "klayout")
+        self.assertEqual(code, 2)
+        for part in (".circuitforge/tools", "CIRCUITFORGE_HOME", "approve"):
+            self.assertIn(part, text)
+
     def test_deck_without_analysis_is_refused(self):
         with self.assertRaises(ForgeError):
             spice._with_control("title\nr1 a 0 1k\n.end\n", "x.raw")
@@ -140,6 +149,9 @@ class Packaging(unittest.TestCase):
             description = text.split("description: ", 1)[1].split("\n", 1)[0]
             self.assertLess(len(description), 1024)
             self.assertNotIn(": ", description, "%s: a colon would break the YAML header" % name)
+            # Claude Code fills in its path variable; Codex does not, so every skill also gives a relative path.
+            self.assertIn("In Codex, the program is `../../scripts/cforge.py`", text, name)
+            self.assertTrue(os.path.isfile(os.path.join(folder, name, "..", "..", "scripts", "cforge.py")))
 
 
 if __name__ == "__main__":

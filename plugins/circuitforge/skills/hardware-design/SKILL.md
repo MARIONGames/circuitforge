@@ -26,7 +26,7 @@ Every skill uses one program:
 python "${CLAUDE_PLUGIN_ROOT}/scripts/cforge.py" doctor
 ```
 
-If `${CLAUDE_PLUGIN_ROOT}` has not been filled in, the program is `scripts/cforge.py`, two folders above this file. If `python` is not found, use `python3` or `py -3`. The other skills write `cforge` for this command.
+In Codex, the program is `../../scripts/cforge.py`, relative to the folder this file is in. If `python` is not found, use `python3` or `py -3`. The other skills write `cforge` for this command.
 
 No single tool is required. The program finds what is installed and falls back to its own engine for boards. Do not steer the user to one vendor's tool because it happens to be installed.
 

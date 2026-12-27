@@ -299,3 +299,8 @@ def main(argv=None):
         if exc.hint:
             print("  %s" % exc.hint, file=sys.stderr)
         return EXIT_ERROR
+    except PermissionError as exc:
+        print("ERROR: Not allowed to write %s" % (exc.filename or exc), file=sys.stderr)
+        print("  If a sandbox blocks it, approve this command to run outside the sandbox, or set CIRCUITFORGE_HOME to a folder"
+              " inside the project.", file=sys.stderr)
+        return EXIT_ERROR

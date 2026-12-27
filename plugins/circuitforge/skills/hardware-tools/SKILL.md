@@ -5,7 +5,7 @@ description: Use when setting up, configuring, choosing or troubleshooting hardw
 
 # Hardware tools
 
-`cforge` means `python "${CLAUDE_PLUGIN_ROOT}/scripts/cforge.py"` (see the `hardware-design` skill). If `python` is not found, use `python3` or `py -3`.
+`cforge` means `python "${CLAUDE_PLUGIN_ROOT}/scripts/cforge.py"` (see the `hardware-design` skill). In Codex, the program is `../../scripts/cforge.py`, relative to the folder this file is in. If `python` is not found, use `python3` or `py -3`.
 
 1. `cforge doctor` lists every tool, where it was found, and which jobs work now.
 2. `cforge setup` installs what is missing into `~/.circuitforge/tools`. Nothing goes system-wide. Tell the user first that it downloads up to about 250 MB and takes about 600 MB of disk space. `cforge setup yosys klayout` installs only those two.
@@ -47,4 +47,5 @@ Everything is on by default. `cforge config show` prints every setting. A projec
 | `UnsupportedClassVersionError` | FreeRouting needs Java 25. Install it; the newest Java found is used |
 | `refused ... too many requests` | EasyEDA limits downloads. Wait some minutes and run the same command; finished parts are kept |
 | Yosys takes a minute the first time | Normal for the private copy; later runs take seconds |
+| `Not allowed to write` | The sandbox blocks the private folder `~/.circuitforge`. Ask the user to approve the command, or set `CIRCUITFORGE_HOME` to a folder inside the project; tools must then be installed there again |
 | `did not finish within` | Raise `logic.timeout_s`, `chip.timeout_s` or `pcb.timeout_s`, unless the design never stops |

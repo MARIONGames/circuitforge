@@ -5,7 +5,7 @@ description: Use when writing, testing or debugging digital logic, including Ver
 
 # Digital logic
 
-A design works when a self-checking testbench says so. `cforge` means `python "${CLAUDE_PLUGIN_ROOT}/scripts/cforge.py"` (see the `hardware-design` skill). If `python` is not found, use `python3` or `py -3`.
+A design works when a self-checking testbench says so. `cforge` means `python "${CLAUDE_PLUGIN_ROOT}/scripts/cforge.py"` (see the `hardware-design` skill). In Codex, the program is `../../scripts/cforge.py`, relative to the folder this file is in. If `python` is not found, use `python3` or `py -3`.
 
 ## Steps
 
